@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":enableVulnerabilityAlertsWithLabel(security)",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "docker": {
+    "pinDigests": true
+  },
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "labels": ["dependencies"],
+  "semanticCommits": "enabled",
+  "schedule": [
+    "after 9am and before 5pm on weekdays",
+    "after 9am and before 5pm on weekdays in US/Pacific"
+  ]
+}
